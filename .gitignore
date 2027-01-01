@@ -1,0 +1,6 @@
+data/*
+!data/log.csv
+__pycache__/
+index.html
+board.json
+_site/

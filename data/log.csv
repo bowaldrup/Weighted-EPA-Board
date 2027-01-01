@@ -1,0 +1,8 @@
+logged,id,sport,game,start,market,side,pick,line,price,p,gap,tier,result,ret
+2027-01-01T05:28:55.122739+00:00,nfl:2026_17_BUF_MIA,nfl,BUF at MIA,2027-01-03T18:00:00+00:00,Spread,home,MIA +16.5,16.5,1.877,0.5098,4.54,-1,,
+2027-01-01T05:28:55.122739+00:00,nfl:2026_17_PHI_SF,nfl,PHI at SF,2027-01-03T21:25:00+00:00,Total,over,Over 38.5,38.5,1.877,0.5087,8.24,-1,,
+2027-01-01T05:28:55.122739+00:00,nfl:2026_17_DEN_NE,nfl,DEN at NE,2027-01-04T01:20:00+00:00,Total,over,Over 38.5,38.5,1.84,0.5195,5.92,-1,,
+2027-01-01T05:28:55.122739+00:00,cbb:401924865,cbb,Saint Peter's at Quinnipiac,2027-01-01T19:00:00+00:00,Spread,away,Saint Peter's +4.5,4.5,1.901,0.5161,4.3,2,,
+2027-01-01T05:28:55.122739+00:00,cbb:401924849,cbb,Niagara at Sacred Heart,2027-01-01T19:00:00+00:00,Spread,home,Sacred Heart -4.5,-4.5,1.901,0.5155,4.1,2,,
+2027-01-01T05:28:55.122739+00:00,cbb:401922526,cbb,Drake at Murray St,2027-01-01T21:00:00+00:00,Total,under,Under 153.5,153.5,1.943,0.4972,8.7,-1,,
+2027-01-01T05:28:55.122739+00:00,cbb:401922527,cbb,UIC at Belmont,2027-01-01T22:00:00+00:00,Total,under,Under 136.5,136.5,1.877,0.5129,6.36,-1,,

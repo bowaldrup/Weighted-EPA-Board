@@ -1,0 +1,31 @@
+name: Build board
+on:
+  workflow_dispatch: {}
+  schedule: [{cron: '47 13 * * *'}, {cron: '17 21 * * *'}]
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: board
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: {name: github-pages, url: '${{ steps.d.outputs.page_url }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4      # past seasons' play data, so each run only pulls the current season
+        with: {path: 'data/*_parts.csv', key: 'parts-${{ github.run_id }}', restore-keys: parts-}
+      - run: bash get_data.sh
+      - run: python generate.py
+      - name: Save the pick log
+        run: |
+          git config user.name wepa-bot
+          git config user.email wepa-bot@users.noreply.github.com
+          git add -f data/log.csv
+          git diff --cached --quiet || { git commit -qm "Log picks" && git pull -q --rebase && git push -q; }
+      - run: mkdir -p _site && cp index.html board.json _site/
+      - uses: actions/upload-pages-artifact@v4
+        with: {path: _site}
+      - id: d
+        uses: actions/deploy-pages@v4
